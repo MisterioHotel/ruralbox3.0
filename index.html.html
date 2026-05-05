@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>RuralBox</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #f5f3ef;
+    color: #2f3e2f;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(255,255,255,0.9);
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+}
+
+nav a {
+    margin: 0 15px;
+    cursor: pointer;
+}
+
+/* APP */
+#app {
+    display: none;
+}
+
+/* SECCIONES */
+section {
+    display: none;
+    padding: 120px 40px 60px;
+    min-height: 100vh;
+}
+
+section.active {
+    display: block;
+}
+
+/* CARDS */
+.flex {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 16px;
+    width: 250px;
+    cursor: pointer;
+}
+
+/* BOTONES */
+button {
+    background: #c46a3d;
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* AUDIO */
+.audio-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+}
+
+/* INTRO / VIDEO / FINAL */
+#intro, #videoContainer, #finalOverlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: #f5f3ef;
+    z-index: 9999;
+}
+
+#intro { display: flex; flex-direction: column; }
+
+#intro img, #finalOverlay img {
+    width: 280px;
+    max-width: 70vw;
+    margin-bottom: 20px;
+}
+
+#video {
+    width: 280px;
+    max-width: 70vw;
+    border-radius: 10px;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <img src="https://i.imgur.com/gYkrpGW.png">
+    <button onclick="startExperience()">Vive la experiencia RuralBox</button>
+</div>
+
+<!-- VIDEO -->
+<div id="videoContainer">
+    <video id="video" src="https://i.imgur.com/lxpnKR2.mp4"></video>
+</div>
+
+<!-- FINAL -->
+<div id="finalOverlay">
+    <img src="https://i.imgur.com/CQTsBEl.png">
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<header>
+    <div class="logo">
+        <img src="https://i.imgur.com/7vYurs1.png" height="40">
+        <img src="https://i.imgur.com/k6TiRYo.png" height="30">
+    </div>
+
+    <nav>
+        <a onclick="showSection('experiencias')">Experiencias</a>
+        <a onclick="showSection('quienes')">¿Quiénes somos?</a>
+        <a onclick="showSection('regala')">Regala</a>
+        <a onclick="showSection('contacto')">Contacto</a>
+    </nav>
+</header>
+
+<audio id="bgAudio" loop>
+<source src="https://ia600808.us.archive.org/0/items/short-10-min-nature-sounds-meditation-relaxing-forest-morning-birds-chirping-calm-sleeping-sound-320/Short_10_Min_Nature_Sounds_Meditation_-_Relaxing_Forest_Morning_Birds_Chirping_-_Calm_Sleeping_Sound-320.mp3">
+</audio>
+
+<button class="audio-btn" onclick="toggleAudio()">🌿</button>
+
+<!-- EXPERIENCIAS -->
+<section id="experiencias" class="active">
+    <h1>Experiencias</h1>
+
+    <div class="flex">
+        <div class="card" onclick="openModal('Aceite en Jaén','Visita una almazara y disfruta de una cata guiada de aceite de oliva.')">
+            <h3>Aceite en Jaén</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Ruta en Asturias','Senderos naturales, pueblos escondidos y conexión con la naturaleza.')">
+            <h3>Ruta en Asturias</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Cerámica artesanal','Taller rural con artesanos locales y técnicas tradicionales.')">
+            <h3>Cerámica</h3>
+        </div>
+    </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section id="quienes">
+    <h1>Quiénes somos</h1>
+
+    <p style="text-align:center; max-width:700px; margin:auto;">
+        En RuralBox creemos en un turismo que conecta, respeta y revitaliza el mundo rural. 
+        Nuestra misión es acercar experiencias auténticas a las personas mientras apoyamos a comunidades locales y preservamos su esencia.
+    </p>
+
+    <h2 style="text-align:center; margin-top:40px;">Valores</h2>
+    <p style="text-align:center;">
+        Sostenibilidad · Autenticidad · Cercanía · Impacto social
+    </p>
+
+    <h2 style="text-align:center; margin-top:40px;">Equipo</h2>
+
+    <div class="flex">
+        <div class="card">
+            <h3>Txomin</h3>
+            <p>Director e ideador</p>
+        </div>
+
+        <div class="card">
+            <h3>Jan</h3>
+            <p>Scrum Master</p>
+        </div>
+
+        <div class="card">
+            <h3>Juanma</h3>
+            <p>Operaciones y reclutamiento</p>
+        </div>
+    </div>
+</section>
+
+<!-- REGALA -->
+<section id="regala">
+    <h1>Regala RuralBox</h1>
+
+    <div class="flex">
+
+        <div class="card" onclick="openModal('Pack cercano','Incluye solo la experiencia seleccionada en entorno rural.')">
+            <h3>Pack cercano</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Escapada rural','Incluye experiencia + alojamiento en entorno rural.')">
+            <h3>Escapada rural</h3>
+        </div>
+
+        <div class="card" onclick="openModal('Experiencia completa','Incluye experiencia + alojamiento + transporte.')">
+            <h3>Experiencia completa</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+    <h1>Contacto</h1>
+
+    <div class="card" style="margin:auto; text-align:center;">
+        <p>💌 Estamos aquí para ayudarte siempre</p>
+        <p>Si tienes dudas, ideas o simplemente quieres saludarnos, estaremos encantados de escucharte.</p>
+        <p>Email: soporte@ruralbox.com</p>
+        <p>Tel: +34 600 000 000</p>
+    </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <button onclick="closeModal()">Cerrar</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+function startExperience(){
+    let audio=document.getElementById("bgAudio");
+    audio.play();
+
+    let intro=document.getElementById("intro");
+    let video=document.getElementById("video");
+    let videoContainer=document.getElementById("videoContainer");
+    let finalOverlay=document.getElementById("finalOverlay");
+    let app=document.getElementById("app");
+
+    intro.style.display="none";
+
+    videoContainer.style.display="flex";
+    video.play();
+
+    video.onended=()=>{
+
+        videoContainer.style.display="none";
+
+        finalOverlay.style.display="flex";
+
+        setTimeout(()=>{
+
+            finalOverlay.style.display="none";
+
+            app.style.display="block";
+
+            showSection("experiencias");
+
+        },2000);
+    };
+}
+
+function showSection(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function toggleAudio(){
+    let a=document.getElementById("bgAudio");
+    a.paused ? a.play() : a.pause();
+}
+
+function openModal(t,x){
+    document.getElementById("modalTitle").innerText=t;
+    document.getElementById("modalText").innerText=x;
+    document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
